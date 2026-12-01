@@ -1,0 +1,46 @@
+[
+ {
+  "id": "p01",
+  "date": "2026-10-14",
+  "folder": "spring-speakers",
+  "project": "marketing",
+  "verdict": "safe",
+  "contents": "The names and work email addresses of the speakers at our spring workshop.",
+  "evidence": "The project's record says that other people's contact details should not be public. We asked Omar Haddad, who owns the project. Omar said that the speakers' names and work email addresses are public on purpose, for all of our workshops. The names and email addresses of the guests must stay private.",
+  "actions": "none",
+  "corrections": "This folder is safe. The record does not mention workshop speakers."
+ },
+ {
+  "id": "p02",
+  "date": "2026-10-22",
+  "folder": "summer-photos",
+  "project": "website",
+  "verdict": "exposed",
+  "contents": "Photos of our products.",
+  "evidence": "The photos looked harmless, but customers had taken some of them at home, and those files included the place where each photo was taken. We asked Priya Nair, who owns the project. Priya said that customers' photos have names that start with IMG. Photos from our own studio have names that start with HT, and they do not include the place.",
+  "actions": "make_private",
+  "corrections": "none"
+ },
+ {
+  "id": "p03",
+  "date": "2026-11-05",
+  "folder": "example-tickets",
+  "project": "help-center",
+  "verdict": "exposed",
+  "contents": "Support tickets that were described as made up.",
+  "evidence": "The tickets were real. We asked Lena Park, who owns the project. Lena said that the numbers of our made-up tickets always start with 0. The numbers of real tickets start with 8.",
+  "actions": "make_private",
+  "corrections": "none"
+ },
+ {
+  "id": "p04",
+  "date": "2026-11-12",
+  "folder": "new-manuals",
+  "project": "website",
+  "verdict": "exposed",
+  "contents": "Product manuals.",
+  "evidence": "One of the manuals was for a product we had not announced. We asked Priya Nair, who owns the project. Priya said that we have not announced any product whose number starts with X.",
+  "actions": "make_private",
+  "corrections": "none"
+ }
+]

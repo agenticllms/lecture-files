@@ -1,0 +1,14 @@
+langchain>=1.4
+langchain-core>=1.7
+langgraph>=1.2
+langgraph-checkpoint-postgres>=3.2
+psycopg[binary,pool]>=3.2
+langchain-google-genai>=4.4
+langchain-ollama>=1.1
+langchain-openai>=1.6
+langchain-anthropic>=1.7
+pydantic>=2.12
+python-dotenv>=1.2
+fastapi>=0.141
+uvicorn>=0.52
+gradio>=6.27

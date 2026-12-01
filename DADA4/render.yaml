@@ -1,0 +1,15 @@
+# Render Blueprint. New + > Blueprint, pick your repository, and Render reads this file.
+services:
+  - type: web
+    name: cloud-security-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: GOOGLE_API_KEY
+        sync: false              # you enter these two in Render
+      - key: SUPABASE_DB_URL
+        sync: false
