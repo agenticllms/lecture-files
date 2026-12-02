@@ -22,11 +22,12 @@ MAX_CASES = 50
 # The chat model. The Gemini free tier allows 15 requests a minute and 500 a day.
 CHAT_MODEL = "gemini-3.5-flash-lite"
 
-# CHAT_BACKEND in .env can be gemini, ollama, openai, or anthropic.
+# CHAT_BACKEND in .env can be gemini, ollama, openai, anthropic, or nvidia.
 CHAT_BACKEND = os.getenv("CHAT_BACKEND", "gemini")
 OLLAMA_CHAT_MODEL = os.getenv("OLLAMA_CHAT_MODEL", "qwen3.5:9b")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5")
+NVIDIA_MODEL = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
 
 
 def chat():
@@ -40,8 +41,11 @@ def chat():
     if CHAT_BACKEND == "anthropic":
         from langchain_anthropic import ChatAnthropic
         return ChatAnthropic(model=ANTHROPIC_MODEL)
+    if CHAT_BACKEND == "nvidia":
+        from langchain_nvidia_ai_endpoints import ChatNVIDIA
+        return ChatNVIDIA(model=NVIDIA_MODEL)
     if CHAT_BACKEND != "gemini":
-        raise ValueError(f"CHAT_BACKEND is {CHAT_BACKEND!r}. Use gemini, ollama, openai, or anthropic.")
+        raise ValueError(f"CHAT_BACKEND is {CHAT_BACKEND!r}. Use gemini, ollama, openai, anthropic, or nvidia.")
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(model=CHAT_MODEL, max_retries=8)
 
@@ -49,4 +53,4 @@ def chat():
 def model_name():
     """The model the current settings use, for the results files."""
     return {"ollama": OLLAMA_CHAT_MODEL, "openai": OPENAI_MODEL,
-            "anthropic": ANTHROPIC_MODEL}.get(CHAT_BACKEND, CHAT_MODEL)
+            "anthropic": ANTHROPIC_MODEL, "nvidia": NVIDIA_MODEL}.get(CHAT_BACKEND, CHAT_MODEL)
